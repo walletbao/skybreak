@@ -1,0 +1,107 @@
+/* The staff desk lives in a dialog above the letterboxed game. */
+.ops-project {
+  position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;
+  margin:0;padding:0;border:0;background:#04091e;overflow:hidden;
+}
+.ops-project iframe {width:100%;height:100%;display:block;border:0}
+.ops-project button,.ops-project p {
+  position:absolute;bottom:12px;background:#03113cec;border:1px solid #7ebbff;
+  color:white;padding:.44em .82em;font-size:14px;font-weight:650;
+}
+.ops-project button {right:12px;opacity:.45;transition:opacity .15s}
+.ops-project button:hover,.ops-project button:focus-visible {opacity:1}
+.ops-project p {left:12px;max-width:58%;animation:ops-dismiss 5s forwards;pointer-events:none}
+@keyframes ops-dismiss {80%{opacity:1}to{opacity:0;visibility:hidden}}
+.rank-dialog.ops-desk {
+  width:min(95vw,1060px);max-width:96vw;max-height:95dvh;
+  scrollbar-gutter:stable;
+}
+.ops-desk .rank-panel {
+  font-size:clamp(13px,1.65vw,16px);
+  background:linear-gradient(112deg,#0c398b00 41%,#040d2d80 80%),
+    repeating-linear-gradient(115deg,#1951cf0d 0 2px,transparent 2px 9px),
+    linear-gradient(144deg,#13449b,#091a49 53%,#051033);
+}
+.ops-desk .rank-head {margin-bottom:.4em}
+.ops-desk .rank-head h2 {font-size:1.9em}
+.ops-desk .rank-head span {font-size:.8em;letter-spacing:.09em}
+.ops-desk button {min-height:2.25em}
+.ops-desk button:disabled {cursor:default;transform:none;filter:none}
+.ops-desk .raid-manage {margin:.88em 0 1.12em}
+.ops-line,.ops-slots {display:grid;gap:.88em;grid-template-columns:repeat(2,minmax(0,1fr))}
+.ops-line {grid-template-columns:1fr 1fr minmax(8em,.62fr)}
+.ops-light,.ops-start {
+  min-width:0;position:relative;isolation:isolate;line-height:1.3;
+  padding:.64em .9em;justify-content:flex-start;
+}
+.ops-start:before,.ops-light:before {
+  content:"";position:absolute;inset:0;z-index:-1;transform:skew(-8deg);
+  background:#05133f;border:1px solid #5a91ec;
+}
+.ops-light {font-size:.94em;--tone:#b9d5ff}
+.ops-light[data-status=on] {--tone:#64ffd1}
+.ops-light:is([data-status=wait],[data-status=warn]) {--tone:#ffdb50}
+.ops-light i {width:.54em;height:.54em;border-radius:50%;background:var(--tone);box-shadow:0 0 .65em var(--tone)}
+.ops-light span {margin-left:auto;color:var(--tone);font-weight:650}
+.ops-start {color:#151636;font-weight:900;justify-content:center}
+.ops-start:before {background:linear-gradient(175deg,#fff587,#ffc812);border-color:#fff4ad;box-shadow:0 .18em #d67403}
+.ops-start:disabled {color:#ade1ff}
+.ops-start:disabled:before {background:#134197;box-shadow:none;border-color:#719de1}
+.ops-start:enabled:hover:before,.ops-light:enabled:hover:before {filter:brightness(1.15);border-color:#fff}
+.ops-desk .raid-manage :is(.ops-notice,.ops-hint) {font-size:.9em;line-height:1.4;margin:.57em 0 .82em;text-wrap:pretty}
+.ops-slot {
+  text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto;
+  position:relative;overflow:hidden;padding:.91em 1.16em .97em;
+  border:1px solid #719ce8;border-left:.25em solid #609cff;
+  background:repeating-linear-gradient(112deg,#15409536 0 3px,transparent 3px 11px),
+    linear-gradient(100deg,#0d2d72,#091746);color:#fff;
+}
+.ops-slot[aria-pressed=true] {
+  border-color:var(--ice);
+  background:linear-gradient(115deg,#044aa5,#09296e 65%,#093991);
+}
+.ops-slot:enabled:hover {background:#10449c;border-color:#fff}
+.ops-slot:disabled[aria-pressed=false] {border-color:#6682b9;color:#b0c8f5}
+.ops-route {display:flex;gap:.7em;align-items:baseline;flex-wrap:wrap}
+.ops-route b {font-weight:900;font-size:1.4em;text-shadow:.08em .1em #04113c;transform:skew(-8deg)}
+.ops-route em {font-style:normal;font-size:.92em;font-weight:650;color:#cae3ff}
+.ops-flag {font-size:.8em;background:var(--yellow);padding:.31em .61em;color:#021844;transform:skew(-6deg)}
+.ops-slot[aria-pressed=true] .ops-flag {background:var(--ice)}
+.ops-slot:disabled[aria-pressed=false] .ops-flag {background:#7792c7}
+.ops-progress {grid-column:1/-1;font-size:.93em;line-height:1.38;font-weight:650;white-space:pre-wrap}
+.ops-desk .raid-speeds {margin-left:.15em;gap:.75em}
+.ops-desk .raid-speeds .alt {min-width:3.3em}
+.ops-length {color:#b7d9ff;font-size:.9em}
+.ops-desk .ops-stats {
+  width:100%;grid-template-columns:repeat(5,minmax(0,1fr));
+  margin:.94em 0;padding:.74em .42em;
+  background:#020e35a1;line-height:1.26;
+}
+.ops-stats strong {color:#fff;font-size:1.4em}
+.ops-stats>div:last-child strong {color:var(--yellow)}
+.ops-desk .raid-options {font-size:.9em}
+.ops-desk .raid-options span {color:#c7dfff}
+.ops-desk .rank-head .alt,.ops-desk .raid-options .alt {min-height:2.45em}
+@media(max-width:730px){
+  .ops-line,.ops-slots {gap:.64em}
+  .ops-slot {padding:.78em .85em}
+  .ops-route {display:grid;gap:.15em}
+  .ops-route b {font-size:1.23em}
+}
+@media(max-width:570px){
+  .ops-desk .rank-panel {padding:.96em}
+  .ops-desk .rank-head h2 {font-size:1.47em}
+  .ops-desk .rank-head span {display:none}
+  .ops-slots {grid-template-columns:1fr}
+  .ops-route {display:flex;gap:.5em}
+  .ops-line {grid-template-columns:1fr 1fr;row-gap:.8em}
+  .ops-light {padding:.58em;gap:.38em}
+  .ops-start {grid-column:1/-1}
+  .ops-desk .raid-speeds {gap:.64em}
+  .ops-desk .raid-speeds strong {width:auto}
+  .ops-length {width:100%}
+  .ops-desk .ops-stats {font-size:12px}
+  .ops-stats strong {font-size:1.19em}
+  .ops-stats>div {overflow-wrap:anywhere;padding-inline:.1em}
+  .ops-desk .raid-options {gap:.7em}
+}

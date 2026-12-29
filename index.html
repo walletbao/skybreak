@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070e35">
+  <title>SKYBREAK 7.0 · 全场讨伐</title>
+  <link rel="icon" href="brand.svg">
+  <link rel="stylesheet" href="arcade.css?v=70">
+  <link rel="stylesheet" href="board.css?v=70">
+  <link rel="stylesheet" href="rival.css?v=70">
+  <link rel="stylesheet" href="raid-ui.css?v=70">
+  <link rel="stylesheet" href="ops.css?v=70">
+  <link rel="stylesheet" href="showcase.css?v=70">
+  <link rel="stylesheet" href="honors.css?v=70">
+  <link rel="preload" href="assets/cover.png" as="image">
+  <script defer src="motion.js?v=70"></script>
+  <script defer src="scene.js?v=70"></script>
+  <script defer src="assets/ovation.js?v=70"></script>
+  <script defer src="sfx.js?v=70"></script>
+  <script defer src="scores.js?v=70"></script>
+  <script defer src="board.js?v=70"></script>
+  <script defer src="rival.js?v=70"></script>
+  <script defer src="cannon.js?v=70"></script>
+  <script defer src="booth.js?v=70"></script>
+  <script defer src="duel.js?v=70"></script>
+  <script defer src="field.js?v=70"></script>
+  <script defer src="impact.js?v=70"></script>
+  <script defer src="encore.js?v=70"></script>
+  <script defer src="relay.js?v=70"></script>
+  <script defer src="burst.js?v=70"></script>
+  <script defer src="theater.js?v=70"></script>
+  <script defer src="relay-field.js?v=70"></script>
+  <script defer src="raid.js?v=70"></script>
+  <script defer src="ops.js?v=70"></script>
+  <script defer src="honors.js?v=70"></script>
+  <script defer src="raid-ui.js?v=70"></script>
+  <script defer src="raid-hud.js?v=70"></script>
+  <script defer src="raid-show.js?v=70"></script>
+  <script defer src="arena.js?v=70"></script>
+  <script defer src="showcase.js?v=70"></script>
+  <script defer src="arcade.js?v=70"></script>
+</head>
+<body>
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="audio" viewBox="0 0 24 24"><path d="M12 3 6 9H2v6h4l6 6zM16 8q4 4 0 8m3-11q6 7 0 14"/></symbol>
+    <symbol id="silent" viewBox="0 0 24 24"><path d="M12 3 6 9H2v6h4l6 6zM16 9l6 6m0-6-6 6"/></symbol>
+    <symbol id="full" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></symbol>
+    <symbol id="min" viewBox="0 0 24 24"><path d="M9 3v6H3m18 0h-6V3m0 18v-6h6M3 15h6v6"/></symbol>
+    <symbol id="hold" viewBox="0 0 24 24"><path stroke-width="5" d="M7 4v16M17 4v16"/></symbol>
+    <symbol id="trophy" viewBox="0 0 24 24"><path d="M6 3h12v6a6 6 0 0 1-12 0zM6 5H2v2a5 5 0 0 0 5 5M18 5h4v2a5 5 0 0 1-5 5M12 15v6m-5 0h10"/></symbol>
+    <symbol id="screen" viewBox="0 0 24 24"><path d="M2 4h20v13H2zM12 17v4m-4 0h8"/></symbol>
+    <symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 7 0 0 1 16 0z"/></symbol>
+    <symbol id="edit" viewBox="0 0 24 24"><path d="m3 16 13-13 5 5-13 13H3zm10-10 5 5"/></symbol>
+    <symbol id="go" viewBox="0 0 40 32"><path stroke="none" fill="currentColor" d="M0 1h10l10 15-10 15H0l10-15zM16 1h10l10 15-10 15H16l10-15z"/></symbol>
+  </svg>
+  <main id="game" data-mode="home" aria-label="守护冠军">
+    <canvas id="stage" width="1600" height="900" aria-label="点击金环，跟踪能源线，避开红盾"></canvas>
+    <section id="lobby">
+      <div class="keyart"></div><div class="slash"></div><div class="spark"></div>
+      <div class="menu">
+        <h1><img src="brand.svg" alt="SKYBREAK"><span id="title"></span></h1>
+        <p class="tagline" id="tag"></p>
+        <form id="join">
+          <label class="nickname">
+            <svg><use href="#person"/></svg>
+            <input id="name" maxlength="12" aria-describedby="privacy" autocomplete="off" spellcheck="false">
+            <svg><use href="#edit"/></svg>
+          </label>
+          <button id="start" class="cta" disabled><span id="launch">装配中…</span><svg><use href="#go"/></svg></button>
+          <small id="privacy"></small>
+        </form>
+        <button id="ranks" class="record"><svg><use href="#trophy"/></svg><span id="challenge"></span><b id="best"></b><span>›</span></button>
+      </div>
+      <a id="sprint" hidden href="?showcase" aria-labelledby="sprintTitle sprintLabel">
+        <b>60<small>s</small></b>
+        <span><strong id="sprintTitle"></strong><span id="sprintLabel"></span></span>
+        <svg><use href="#go"/></svg>
+      </a>
+      <footer>
+        <button id="help"><i>?</i><span id="helpLabel"></span></button>
+        <button id="snap" hidden><svg><use href="#person"/></svg><span id="snapLabel"></span></button>
+        <a id="cast" target="_blank" rel="noopener" href="?screen"><svg><use href="#screen"/></svg><span id="castLabel"></span>↗</a>
+      </footer>
+    </section>
+    <section id="rules" class="shade" hidden>
+      <div class="popup">
+        <div class="eyebrow">SKYBREAK / 07</div><h2 id="how"></h2>
+        <ol id="guide"></ol>
+        <button class="cta" id="got"></button>
+      </div>
+    </section>
+    <section id="break" class="shade" hidden>
+      <div class="popup">
+        <div class="eyebrow">TIME OUT</div><h2 id="paused"></h2>
+        <p id="tip"></p>
+        <button id="resume" class="cta"><span id="resumeText"></span><svg><use href="#go"/></svg></button>
+        <button id="exit" class="alt"></button>
+      </div>
+    </section>
+    <section id="summary" hidden>
+      <div class="report">
+        <div class="prize" aria-hidden="true"></div>
+        <div class="eyebrow" id="verdict"></div>
+        <h2 id="outcome"></h2>
+        <bdi id="playerName"></bdi>
+        <div class="points"><b id="total"></b> <span id="medal"></span></div>
+        <div class="stats">
+          <span><span id="accuracyTitle"></span><b id="accuracy"></b></span>
+          <span><span id="chainTitle"></span><b id="chain"></b></span>
+          <span><span id="reactionTitle"></span><b id="reaction"></b></span>
+        </div>
+        <div id="nextGoal"></div>
+        <div id="secondChance" hidden><strong>09</strong><span id="task"></span><span id="offboard"></span></div>
+        <div class="actions">
+          <button id="runback" class="cta" hidden><span id="rewindText"></span><svg><use href="#go"/></svg></button>
+          <button id="again" class="cta"><span id="againText"></span><svg><use href="#go"/></svg></button>
+          <button id="home" class="alt"></button>
+        </div>
+        <small id="reset"></small>
+        <div id="photoReview" hidden><img id="preview" alt=""><button class="alt" id="showPhoto"></button><button class="alt" id="discard"></button></div>
+        <button id="withdraw" class="alt" hidden></button>
+      </div>
+      <img id="spotlight" alt="" hidden>
+    </section>
+    <div class="tools">
+      <button id="lang" aria-label="中文 / English">EN</button>
+      <button id="pause" hidden><svg><use href="#hold"/></svg></button>
+      <button id="sound"><svg><use href="#audio"/></svg></button>
+      <button id="expand"><svg><use href="#full"/></svg></button>
+    </div>
+  </main>
+  <div id="rotate"></div>
+</body>
+</html>

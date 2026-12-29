@@ -1,0 +1,116 @@
+#ranks {
+  width:79%;min-height:5.25cqw;text-align:left;justify-content:flex-start;
+  gap:1.1cqw;padding:.57cqw 1.15cqw .61cqw 1.36cqw;
+  border-top:.12cqw solid #427bd3;border-bottom:.25cqw solid var(--ice);
+  background:linear-gradient(107deg,#052979 0%,#061847 58%,#04112fe8);
+  box-shadow:.35cqw .42cqw 0 #040d33a6;transform:skewX(-9deg);
+  text-shadow:none;font-size:1.13cqw;line-height:1.27;
+}
+#ranks.has-target {border-bottom-color:var(--yellow)}
+#ranks:hover,#ranks:focus-visible {background:#0644bc;color:white}
+#ranks>svg {width:2.85cqw;height:2.85cqw;flex:none;transform:skewX(9deg)}
+#ranks .rival-name {display:grid;min-width:0;flex:1;transform:skewX(9deg)}
+#ranks .rival-label {
+  font-size:.92em;letter-spacing:.04em;color:var(--ice);font-weight:760;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+#ranks .rival-name bdi {
+  font-size:1.23em;font-weight:800;margin-top:.08em;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+#ranks .rival-more {font-size:2.15em;color:var(--ice)}
+#ranks .rival-score {font-size:1.78em;line-height:1.2;transform:skewX(9deg)}
+
+#summary .report {
+  padding-block:1.8cqw;line-height:1.3;
+  grid-template-columns:minmax(0,1fr);
+}
+#summary .prize {top:-2.9cqw;right:1.5cqw;width:6.8cqw;height:9.1cqw}
+#summary .report h2 {font-size:3.65cqw}
+html:lang(en) #summary .report h2 {font-size:3.2cqw;letter-spacing:-.04em}
+#summary #playerName {
+  margin-top:.58cqw;max-width:94%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+#summary .stats {margin:.77cqw 0;padding:.55cqw 0;width:92%}
+#summary #reset {margin-bottom:-.2cqw}
+#summary #nextGoal {max-width:95%;margin-bottom:1cqw}
+.versus-card {width:92%;margin:.25cqw 0 .9cqw;line-height:1.25}
+.versus-head {
+  display:flex;align-items:center;gap:.55em;justify-content:space-between;
+  font-size:1.12cqw;color:#b8dafa;font-weight:700;margin-bottom:.48em;
+}
+.versus-head>span {margin-right:auto;white-space:nowrap}
+.versus-head>bdi {
+  text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:white;
+}
+.versus-head>strong {font-size:1.25em;color:var(--yellow)}
+.versus-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.35cqw}
+.versus-grid>div {
+  border-bottom:.18em solid var(--ice);background:linear-gradient(#1041a5,#0a2a72);
+  color:#d1f4ff;transform:skewX(-8deg);padding:.37em .14em;font-size:1.08cqw;
+  animation:split-on .32s ease-out both;
+}
+.versus-grid>div:nth-child(2) {animation-delay:.07s}
+.versus-grid>div:nth-child(3) {animation-delay:.14s}
+.versus-grid>div:nth-child(4) {animation-delay:.21s}
+@keyframes split-on {from {opacity:0;translate:0 .5em}}
+.versus-grid span,.versus-grid b {
+  display:block;transform:skewX(8deg);font-weight:700;
+}
+.versus-grid b {
+  font-size:1.35em;color:var(--ice);font-weight:900;
+}
+.versus-grid .trailing {border-color:#ffbc42}
+.versus-grid .trailing b {color:#ffcf52}
+.versus-grid .unreached {background:#0f2353;border-color:#345490;color:#a3bada}
+.versus-grid .unreached b {color:inherit}
+#summary.has-return .versus-card {display:none}
+#secondChance {
+  width:93%;display:grid;align-items:center;text-align:left;
+  grid-template-columns:18% 1fr;column-gap:4%;padding:.52em .6em;margin-bottom:1.1em;
+  background:linear-gradient(112deg,#ffdc22 0 20%,#1456db 20% 21%,#0e3796 21%,#0a235b);
+  transform:skewX(-7deg);font-size:1.2cqw;line-height:1.4;
+}
+#secondChance>* {transform:skewX(7deg)}
+#secondChance strong {
+  grid-row:span 2;text-align:center;font:italic 900 2.8em/1 "Segoe UI",sans-serif;color:var(--ink);
+}
+#task {font-weight:800}
+#offboard {font-weight:700;color:var(--ice);font-size:.95em}
+#summary.has-return .actions {width:93%;grid-template-columns:2.3fr 1.17fr .85fr}
+.has-return #again svg {display:none}
+.has-return #runback {font-size:1.56cqw;gap:.32em}
+.has-return #runback svg {transform:rotate(180deg);order:-1}
+@media(max-aspect-ratio:9/10){
+  #secondChance {font-size:2.64cqw;margin-bottom:1.2em}
+  #summary.has-return .actions button {font-size:3cqw;height:9.8cqw}
+}
+@media(max-aspect-ratio:9/10) and (min-aspect-ratio:2/3){
+  #secondChance {font-size:2dvh}
+  #summary.has-return .actions button {font-size:2.5dvh;height:6dvh}
+}
+
+@media(max-aspect-ratio:9/10) {
+  #ranks {width:90%;min-height:13cqw;gap:2.4cqw;font-size:3cqw;padding:1.5cqw 3.5cqw}
+  #ranks>svg {width:7cqw;height:7cqw}
+  #summary .report {padding:3.6cqw 4cqw;top:61%}
+  #summary .report h2,html:lang(en) #summary .report h2 {font-size:6.4cqw}
+  #summary .prize {width:11cqw;height:14.7cqw;top:-6cqw}
+  #summary .stats {margin:2cqw 0;padding-block:1.4cqw}
+  .versus-card {margin:1cqw 0 2cqw}
+  .versus-head,.versus-grid>div {font-size:2.36cqw}
+  .versus-grid {gap:.8cqw}
+  #summary #nextGoal {margin-bottom:2cqw}
+}
+@media(max-aspect-ratio:9/10) and (min-aspect-ratio:2/3) {
+  #ranks {min-height:9dvh;font-size:1.95dvh}
+  #summary .report {top:58%;width:72dvh;right:50%;transform:translate(50%,-50%);padding:2dvh}
+  #summary .report h2,html:lang(en) #summary .report h2 {font-size:4dvh}
+  #summary .stats {margin:1dvh 0;padding-block:.65dvh}
+  #summary .actions .cta {height:6dvh;font-size:2.8dvh}
+  #summary #reset {margin-top:1dvh}
+  #summary #total {font-size:6dvh}
+}
+@media (orientation:landscape) and (max-height:550px) {
+  #ranks {font-size:1.39cqw;min-height:6cqw;width:87%}
+}

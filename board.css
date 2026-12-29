@@ -1,0 +1,113 @@
+.rank-dialog {
+  width:71cqw;max-height:min(54cqw,95dvh);padding:0;border:0;
+  background:transparent;color:#fff;overscroll-behavior:contain;scrollbar-color:#4288da #091536;
+}
+.rank-dialog[open] {animation:appear .19s ease-out}
+.rank-dialog::backdrop {background:#020728c7;backdrop-filter:blur(6px)}
+.rank-panel {
+  position:relative;isolation:isolate;padding:1.15em 1.6em;
+  color:#fff;font-size:max(12px,1.28cqw);line-height:1.25;
+  border-block:.16em solid var(--ice);
+  background:
+    repeating-linear-gradient(115deg,transparent 0 8px,#297bff09 8px 11px),
+    linear-gradient(125deg,#123d9a,#06103afc 62%);
+  clip-path:polygon(1.2em 0,100% 0,100% calc(100% - 1.2em),calc(100% - 1.2em) 100%,0 100%,0 1.2em);
+}
+.rank-panel::before {
+  content:"";position:absolute;z-index:-1;right:3%;top:0;width:36%;height:.36em;
+  transform:skew(-32deg);background:repeating-linear-gradient(90deg,var(--ice) 0 .7em,transparent .7em .95em);
+}
+.rank-panel .alt {font-size:1em;line-height:1.25;padding:.32em .95em}
+.rank-head,.rank-target,.rank-controls {display:flex;gap:.75em;align-items:center}
+.rank-head {margin-bottom:.78em}
+.rank-head h2 {font-size:2.15em}
+.rank-head span {color:var(--ice);font-weight:750;padding-top:.38em}
+.rank-back {order:1;margin-left:auto}
+.rank-target {
+  padding:.45em 1em;transform:skew(-9deg);color:var(--ink);
+  background:linear-gradient(175deg,#fff689,var(--yellow) 48%,#ffb912);
+  box-shadow:inset 0 .12em #fff79e,0 .18em #d67205,.25em .45em #03123b;
+  margin-bottom:.65em;font-weight:800;
+}
+.rank-target>* {transform:skew(9deg)}
+.rank-target bdi,.rank-player bdi {display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.rank-target bdi {flex:1;min-width:0;font-size:1.24em;font-weight:900}
+.rank-target strong {font:italic 950 1.65em/1.2 "Segoe UI",sans-serif}
+.rank-target svg {width:1.65em;height:1.65em;stroke-width:2.3}
+.rank-grid {border-spacing:0 .18em;table-layout:fixed;text-align:center;width:100%}
+.rank-grid th {color:#b1ceff;white-space:nowrap;font-weight:600}
+.rank-grid td,.rank-grid th {padding:0 .48em;height:1.92em}
+.rank-grid td {background:#142c6aab;font-weight:650}
+.rank-grid tbody tr:nth-child(odd) td {background:#234d9fab}
+.rank-grid .rank-place {width:3.2em;text-align:center}
+.rank-grid td.rank-place {font-style:italic;font-weight:900;color:#94c1fc;border-left:.22em solid #3866aa}
+.rank-grid tr:first-child td.rank-place {color:var(--yellow);border-color:currentColor}
+.rank-grid tr:nth-child(2) td.rank-place {color:#ebf4ff;border-color:currentColor}
+.rank-grid tr:nth-child(3) td.rank-place {color:#ffa76e;border-color:currentColor}
+.rank-grid .rank-player {text-align:left}
+.rank-grid .rank-score {width:7em;text-align:right;padding-right:1em}
+.rank-grid td.rank-score {font-weight:900;font-style:italic}
+.rank-grid .rank-waves,.rank-grid .rank-combo {width:5.1em}
+.rank-grid .rank-accuracy,.rank-grid .rank-reaction,.rank-grid .rank-pin {width:6.2em}
+.rank-grid td.rank-win {color:var(--ice);font-weight:800}
+.rank-note {margin-top:.7em;color:#b4cfff;font-size:.96em}
+.rank-grid .alt {font-size:.93em;padding:.24em .76em;min-width:4.6em}
+.rank-controls {justify-content:space-between;flex-wrap:wrap;margin-top:.65em;color:#c0deff}
+.rank-controls strong {color:#fff;margin-right:auto}
+.rank-active {color:var(--yellow)}
+.rank-delete::before {background:#9d273f;border-color:#ffb09e}
+.rank-empty {display:grid;justify-items:center;text-align:center;gap:.45em;padding:2.5em 0 3.5em}
+.rank-empty svg {width:4.5em;height:4.5em;margin-bottom:.6em;color:var(--yellow);filter:drop-shadow(.15em .25em #061036)}
+.rank-empty strong,.rank-next {color:var(--yellow);font-size:1.64em;transform:skew(-9deg);font-weight:900}
+.rank-empty p {color:#d8eaff}
+
+.spectator #lobby :is(.menu,#waiting) {display:none!important}
+.rank-side {width:39.5cqw;position:absolute;left:3.2%;top:50%;transform:translateY(-50%)}
+.rank-side>img {display:block;width:77%;margin:0 auto -.64em;position:relative;z-index:1}
+.rank-side .rank-panel {font-size:1.62cqw;padding:1.28em 1em .9em;box-shadow:0 .3em #081738}
+.rank-side .rank-head {justify-content:space-between}
+.rank-side .rank-head h2 {font-size:1.68em}
+.rank-side .rank-head span {font:italic 900 1.04em/1.3 "Segoe UI",sans-serif}
+.rank-side .rank-target {gap:.45em;padding-inline:.6em}
+.rank-side .rank-target bdi {font-size:1.12em}
+.rank-side .rank-target strong {font-size:1.38em}
+.rank-side .rank-grid .rank-score {width:5.8em;padding-right:.68em}
+.rank-side .rank-grid .rank-place {width:2.7em}
+.rank-side .rank-grid .rank-waves {width:4.2em}
+.rank-side .rank-grid th {font-size:.88em}
+.rank-side .rank-empty {padding:1.8em 0 2.2em}
+.rank-next {font-size:1.26em;display:block;text-align:center;margin-top:.7em}
+
+@media(max-width:950px) {
+  .rank-dialog {width:92cqw}
+  .rank-panel {padding-inline:1.1em}
+  .rank-grid .rank-pin {height:2.4em}
+  .rank-grid .rank-pin button {min-height:2.25em}
+}
+@media(max-width:690px),(max-aspect-ratio:9/10) {
+  .rank-dialog {width:95cqw}
+  .rank-panel {font-size:max(13px,2cqw);padding-inline:.86em}
+  .rank-head h2 {font-size:1.75em}
+  .rank-dialog .rank-head span,.rank-combo,.rank-reaction,.rank-accuracy {display:none}
+  .rank-target {gap:.46em;padding-inline:.55em}
+  .rank-target bdi {font-size:1.1em}
+  .rank-target strong {font-size:1.4em}
+  .rank-grid .rank-place {width:2.4em}
+  .rank-grid .rank-score {width:5.7em;padding-right:.7em}
+  .rank-grid .rank-waves {width:4em}
+  .rank-grid .rank-pin {width:5.3em}
+  .rank-grid td,.rank-grid th {padding-inline:.24em}
+}
+@media(max-width:420px) {
+  .rank-dialog .rank-waves {width:3.3em}
+  .rank-dialog .rank-score {width:4.8em}
+  .rank-dialog .rank-grid td,.rank-dialog .rank-grid th {padding-inline:.1em}
+  .rank-target svg {display:none}
+}
+@media(max-aspect-ratio:9/10) {
+  .rank-dialog {max-height:94dvh}
+  .rank-dialog .rank-panel {font-size:clamp(13px,3.4cqw,2.16dvh)}
+  .rank-side {width:min(90cqw,55dvh);left:50%;top:auto;bottom:4%;transform:translateX(-50%)}
+  .rank-side .rank-panel {font-size:min(3.68cqw,2.24dvh)}
+  .rank-side>img {margin-bottom:-1.6cqw}
+}
