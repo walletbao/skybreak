@@ -1,0 +1,472 @@
+.raid-wall,.raid-result,.raid-meter,.is-raid .rank-side,
+.is-raid .menu h1 span,
+.is-raid .report>:is(.prize,#verdict,#outcome,#playerName,.points,.stats,.versus-card,#nextGoal,#secondChance),
+.is-raid .actions :is(#again,#runback) {display:none}
+.is-raid :is(.raid-wall,.raid-result,.raid-meter) {display:block}
+.raid-name {display:block;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+
+#sprint {
+  position:absolute;right:3%;bottom:13%;isolation:isolate;gap:1em;
+  font-size:1.14cqw;line-height:1.15;padding:.68em 1.4em;
+  filter:drop-shadow(0 .37em #031038b3);transition:translate .14s;
+}
+#sprint::before,#sprint::after {
+  content:"";position:absolute;inset:0;transform:skew(-12deg);z-index:-1;
+  border:2px solid var(--ice);background:linear-gradient(118deg,#0e3a9b,#061134f7);
+}
+#sprint::after {width:5.7em;background:var(--ice)}
+#sprint:hover {translate:0 -.25em}
+#sprint b {color:#001343;font:italic 1000 2.16em/1 "Segoe UI",sans-serif;padding-right:.74em}
+#sprint small {color:inherit;font-size:.66em;text-shadow:none}
+#sprint strong {display:block;font-size:1.39em;font-weight:900;letter-spacing:.025em}
+#sprint>span>span {display:block;font-size:.94em;color:#a8e7ff;margin-top:.32em}
+#sprint svg {width:1.5em;color:var(--yellow)}
+@media(max-aspect-ratio:9/10) {
+  #sprint {top:10%;bottom:auto;right:6%;font-size:min(2.6cqw,1.65dvh)}
+}
+
+.raid-tabs {
+  position:absolute;left:7%;top:2.3%;display:grid;grid-template-columns:1.15fr 1fr;
+  width:31.6%;gap:.28em;font-size:1.25cqw;font-weight:800;
+}
+.raid-tabs button {
+  position:relative;isolation:isolate;line-height:2.24;color:#cde3ff;
+}
+.raid-tabs button::before {
+  content:"";position:absolute;inset:0;z-index:-1;transform:skew(-14deg);
+  background:#06133bec;border:.1em solid #557fc6;box-shadow:.17em .2em #041236;
+}
+.raid-tabs button:hover::before {border-color:var(--ice)}
+.raid-tabs button[aria-pressed=true],.raid-speeds [aria-pressed=true] {color:var(--ink)}
+.raid-tabs button[aria-pressed=true]::before,.raid-speeds [aria-pressed=true]::before {
+  background:linear-gradient(170deg,#fff592,var(--yellow) 60%,#ffa918);border-color:#fff4a2;
+}
+@media(min-aspect-ratio:9/10) {
+  #lobby .menu {top:8.7%}
+}
+.is-raid .menu {grid-template-columns:minmax(0,1fr)}
+.is-raid .menu h1 {width:90%;z-index:1;pointer-events:none}
+.raid-meter,.raid-wall-card {
+  position:relative;isolation:isolate;line-height:1.22;
+  background:repeating-linear-gradient(120deg,transparent 0 .5em,#367cff0d .5em .66em),
+    linear-gradient(108deg,#123f9efa,#071c57fa 52%,#050e32f7);
+  border-block:.16em solid #4be8ff;
+  clip-path:polygon(1em 0,100% 0,100% calc(100% - 1em),calc(100% - 1em) 100%,0 100%,0 1em);
+}
+.raid-meter {width:88%;margin-top:-.83em;padding:.87em 1em .6em;font-size:1.24cqw}
+.raid-formats,.raid-format-live {height:3.36em;margin:.22em .16em .72em}
+.raid-formats {display:grid;grid-template-columns:1fr 1fr;gap:.58em}
+.raid-format {
+  position:relative;isolation:isolate;gap:.72em;font-weight:700;line-height:1.22;
+}
+.raid-format::before,.raid-format-live::before {
+  content:"";position:absolute;inset:0;z-index:-1;transform:skew(-10deg);
+  background:linear-gradient(115deg,#0b2970,#051436);border:.1em solid #6792eb;
+}
+.raid-format:hover::before {border-color:#fff}
+.raid-format[aria-pressed=true] {color:#05153c}
+.raid-format[aria-pressed=true]::before {
+  background:linear-gradient(162deg,#efffff 0%,#7df6ff 42%,#19c1ff);
+  border-color:#baffff;box-shadow:0 .18em #1476f6;
+}
+.raid-format i {
+  height:1.95em;width:1.56em;background:currentColor;
+  clip-path:polygon(51% 0,100% 0,59% 42%,94% 42%,13% 100%,33% 58%,0 58%);
+}
+#raidFull i {
+  width:2.05em;
+  clip-path:polygon(50% 0,72% 41%,100% 15%,90% 60%,50% 100%,10% 60%,0 15%,28% 41%,50% 0,50% 47%,28% 56%,50% 79%,72% 56%,50% 47%);
+}
+.raid-format>span {text-align:left;font-size:.85em}
+.raid-format strong {display:block;font-weight:900;font-size:1.39em}
+.raid-format-live,.raid-air,.baton-air {
+  position:relative;isolation:isolate;display:flex;align-items:center;gap:.88em;
+  color:#c3d9ff;font-weight:750;white-space:nowrap;
+}
+.raid-format-live {padding-inline:.92em}
+.raid-format-live strong,.raid-air strong,.baton-air strong {font-weight:900;color:var(--ice)}
+.raid-format-live b,.raid-air span {margin-left:auto;color:white}
+.raid-format-live span {font-size:.88em}
+.raid-air {margin-bottom:.58em;font-size:.86em}
+.raid-meter-head,.raid-baton,.raid-wings,.raid-squad,.raid-event,.raid-impact,.raid-delta {
+  display:flex;align-items:center;gap:.66em;font-weight:800;
+}
+.raid-meter-head {gap:.55em;white-space:nowrap}
+.raid-id,.raid-event>span,.raid-impact>span {
+  padding:.16em .55em;font-weight:900;color:var(--ink);background:var(--ice);transform:skew(-9deg);
+}
+.raid-meter-head b {font-weight:800}
+.raid-meter-head small {font-size:.57em;margin-right:.4em;color:white;font-style:normal;vertical-align:.13em}
+.raid-meter-head strong,.raid-delta strong {
+  margin-left:auto;color:var(--yellow);font:italic 950 1.62em/1.12 "Segoe UI",sans-serif;
+}
+.raid-hp {
+  position:relative;height:.88em;margin:.38em .06em .64em;transform:skewX(-15deg);
+  background:#020c32;box-shadow:0 0 0 .11em #5a8dda;overflow:hidden;
+}
+.raid-hp i {
+  position:absolute;inset:0;background:linear-gradient(#baf6ff 0 12%,#5df7ff 14%,#00c4ff 74%,#1884f6 75%);
+}
+.raid-hp.raid-danger i {background:linear-gradient(#ffc488,#ff8146 30%,#ff4248 75%)}
+.raid-hp::after {
+  content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(90deg,transparent 0 9.42%,#061b65a3 9.42% 10%);
+}
+.raid-wings {color:var(--ice)}
+.raid-wings strong {color:var(--yellow);font-size:1.12em}
+.wing-rail {display:grid;grid-template-columns:repeat(9,1fr);flex:1;gap:.2em;transform:skew(-19deg)}
+.wing-rail i {height:.86em;background:#243d78;border:.075em solid #5991d4}
+.tier-0 {--tier:#94a4be}
+.tier-1 {--tier:#45ceff}
+.tier-2 {--tier:#d38aff}
+.tier-3 {--tier:#ffde25}
+.wing-rail .lit {
+  background:linear-gradient(#fff9,transparent 45%),var(--tier);border-color:var(--tier);
+  box-shadow:0 0 .42em color-mix(in srgb,var(--tier),transparent 65%);
+}
+.wing-key {display:flex;align-items:center;justify-content:center;gap:1.2em;font-weight:750;white-space:nowrap}
+.wing-key span {color:var(--tier)}
+.wing-tier {
+  display:inline-flex;align-items:center;justify-content:center;gap:.35em;
+  font-weight:850;line-height:1.23;color:var(--tier);white-space:nowrap;
+}
+.wing-tier i {
+  display:inline-block;flex:none;width:1.42em;height:.94em;background:var(--tier);
+  clip-path:polygon(0 23%,100% 0,83% 30%,39% 43%,74% 43%,55% 68%,22% 70%,50% 77%,26% 100%);
+}
+.wing-tier strong {font-style:italic;font-weight:950}
+.wing-tier.tier-0 i {opacity:.56}
+.wing-rail .next {
+  display:grid;place-items:center;background:#041441;border-color:var(--ice);
+}
+.wing-rail .next::after {
+  content:"";height:.53em;width:.8em;background:var(--ice);
+  clip-path:polygon(0 0,45% 0,100% 50%,45% 100%,0 100%,49% 50%);
+}
+.raid-formation .next {
+  animation:raid-ready 1.4s ease-in-out infinite alternate;
+  color:var(--ink);background:var(--ice);border-color:white;
+}
+@keyframes raid-ready {to {filter:brightness(1.42);box-shadow:0 0 .8em #12eeff8c}}
+.raid-baton {margin-top:.5em;justify-content:center;color:#cde8ff;font-size:.95em}
+.raid-baton .raid-name {color:white}
+.raid-baton :is(span,b) {flex:none}
+.raid-baton>span:not(.wing-tier) {color:var(--ice)}
+.raid-baton>b {color:var(--yellow)}
+.baton-arrow {
+  display:block;width:1.55em;height:.88em;flex:none;background:var(--yellow);
+  clip-path:polygon(0 0,29% 0,55% 50%,29% 100%,0 100%,26% 50%,0 0,45% 0,74% 0,100% 50%,74% 100%,45% 100%,71% 50%,45% 0);
+}
+.is-raid #tag {font-size:1.28cqw;margin:.84cqw 0;line-height:1.35;min-height:1.6em;display:grid;align-items:center}
+.is-raid #join {width:83%;gap:.89cqw}
+#lobby #privacy {
+  position:relative;isolation:isolate;color:#e4efff;
+}
+#lobby #privacy::before {
+  content:"";position:absolute;inset:-.22em 0;z-index:-1;
+  background:linear-gradient(90deg,transparent,#061742e8 13%,#061742e8 92%,transparent);
+}
+.is-raid #ranks {
+  width:83%;margin-top:.88cqw;padding:0 1.25em;min-height:3.12cqw;font-size:1.15cqw;
+  border-bottom-color:var(--ice);justify-content:space-between;
+}
+.is-raid #ranks b {margin-left:auto;font-size:1.08em}
+.is-raid #ranks>* {transform:skew(9deg)}
+
+.raid-wall {
+  width:40cqw;position:absolute;left:3%;top:50%;transform:translateY(-50%);
+  font-size:1.69cqw;text-align:center;
+}
+.raid-brand {display:block;position:relative;z-index:1;width:84%;margin:0 auto -.75em}
+.raid-wall-card {padding:1.3em .98em 1em}
+.raid-squad {color:var(--ice);font-weight:900}
+.raid-squad strong {color:var(--yellow);font-size:1.2em}
+.raid-squad b {margin-left:auto;color:#c5e0ff;font-size:.9em}
+.raid-formation {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.32em;
+  margin:.54em .12em .66em;
+}
+.raid-formation>div {
+  display:flex;align-items:center;gap:.38em;padding:0 .4em;height:2.3em;
+  background:#091749;border:.09em solid #285099;transform:skew(-8deg);
+}
+.raid-formation>div>* {transform:skew(8deg)}
+.raid-formation b {font:italic 900 .77em "Segoe UI",sans-serif;color:#75a6e8}
+.raid-formation>div>i {
+  width:54%;height:46%;opacity:.48;background:#3575cc;
+  clip-path:polygon(0 23%,100% 0,83% 30%,39% 43%,74% 43%,55% 68%,22% 70%,50% 77%,26% 100%);
+}
+.raid-formation .lit {
+  background:linear-gradient(100deg,#103f99,#051d5c);border-color:var(--tier);color:white;
+}
+.raid-formation .lit>b {color:var(--tier)}
+.raid-formation .next b {color:#004879}
+.raid-formation .raid-name {font-weight:900}
+.raid-pilot {min-width:0;display:grid;justify-items:start;font-size:.86em;line-height:1.14}
+.raid-pilot .raid-name {max-width:100%}
+.raid-pilot .wing-tier {font-size:.75em}
+.raid-pilot .wing-tier b {font:inherit;color:inherit}
+.raid-wall-card .wing-key {margin-bottom:.69em;font-size:.79em}
+.raid-vacancy {font-size:.92em;line-height:1.05}
+.raid-formation>div:not(.next) .raid-vacancy {color:#c0d9ff}
+html:lang(en) .raid-formation .raid-vacancy {font-size:.67em}
+.raid-call,.raid-goal {
+  display:block;color:var(--yellow);font-weight:950;font-size:1.48em;
+  transform:skew(-9deg);text-shadow:.08em .1em #040a32;
+}
+.raid-cheer {margin-top:.4em;font-weight:750;color:white}
+
+.raid-result {width:94%;font-size:1.32cqw}
+.raid-event,.raid-impact {justify-content:center}
+.raid-event {margin-bottom:.62em;color:var(--ice)}
+.raid-event>.wing-tier {background:none;color:var(--tier);padding:.1em;transform:none}
+.raid-result>.raid-name {font-weight:850;font-size:1.6em;margin:.27em auto 0;max-width:92%}
+.raid-impact strong {font:italic 950 3.5em/1.1 "Segoe UI",sans-serif}
+.raid-impact span {font-size:.93em}
+.raid-statline {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:.68em 0 .83em;
+  text-align:center;padding:.42em 0;border-block:1px solid #5590e0;
+  background:linear-gradient(90deg,#0337ac00,#0565ef57,#0337ac00);
+}
+.raid-statline>div+div {border-left:1px solid #5590e0}
+.raid-statline strong {display:block;font-size:1.52em;font-weight:900;line-height:1.22}
+.raid-statline span {color:#b7dcff;font-size:.9em;font-weight:650}
+.raid-delta strong {font-size:1.28em}
+.raid-result .raid-hp i.raid-burn {
+  background:var(--yellow);animation:raid-loss 1s ease-out .68s both;
+}
+@keyframes raid-loss {to {opacity:0}}
+.raid-goal {font-size:1.25em;margin:.64em 0 .8em}
+.is-raid #summary .actions {grid-template-columns:1fr;width:77%}
+.is-raid #summary #home {height:4.22cqw;font-size:1.84cqw;font-weight:950;color:var(--ink)}
+.is-raid #home::before {
+  background:linear-gradient(#fff58b,#ffe42b 50%,#ffb70d);border:.18cqw solid #fff8ad;
+  box-shadow:0 .28cqw #db7303,.36cqw .58cqw #031037;
+}
+.is-raid #home::after {content:"»";font:italic 900 1.3em/1 "Segoe UI",sans-serif}
+.is-raid #home:focus-visible {outline:none}
+.is-raid #home:focus-visible::before {outline:.13em solid var(--ice);outline-offset:.1em}
+.is-raid #summary.raid-finish .report::before {
+  background:radial-gradient(at 65% -30%,#dc821f,#321974 51%,#071232 90%);
+}
+.is-raid .raid-finish .raid-impact strong {color:var(--yellow)}
+.is-raid.spectator .raid-result {font-size:1.55cqw}
+.is-raid.spectator .raid-goal {margin-bottom:0}
+
+/* The field stays visible to the left; the next player can step straight in. */
+.is-raid #summary.raid-pass {
+  animation:none;
+  background:linear-gradient(100deg,transparent 32%,#0410344f 48%,#030a27d4 79%);
+}
+.is-raid #summary.raid-pass :is(.actions,#reset) {display:none}
+.is-raid #summary.raid-pass .report {
+  display:block;top:0;right:0;height:100%;width:50%;padding:0;transform:none;
+  animation:appear .22s ease-out;
+}
+.is-raid #summary.raid-pass .report::before {
+  inset:0 -25% 0 -9%;border:0;box-shadow:none;transform:none;
+  clip-path:polygon(9% 0,100% 0,100% 100%,0 100%);
+  background:
+    linear-gradient(96.1deg,#307ffa 0 8.6%,#71ffff 8.7% 9.1%,#036dff 9.2% 10%,transparent 10.1%),
+    radial-gradient(circle,#7abcff22 .065em,transparent .08em) 0 0 / .44em .44em,
+    radial-gradient(ellipse at 24% 5%,#1250c6,#061d5ff7 43%,#040d34f7 73%);
+}
+.is-raid #summary.raid-pass .raid-result {
+  position:relative;width:84%;height:100%;margin:auto;font-size:1.4cqw;line-height:1.25;
+}
+.baton-health,.baton-recap,.baton-strip,.baton-task,.baton-controls,.baton-invite {
+  position:absolute;width:100%;left:0;
+}
+.baton-health {
+  top:9.4%;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;
+  column-gap:1.5em;row-gap:.5em;
+}
+.baton-air {
+  position:absolute;top:2.25%;font-size:.87em;line-height:1.4;
+  border-left:.32em solid var(--ice);padding-left:.7em;
+}
+.baton-air>span:last-child {color:#a1c6fa}
+.baton-health>strong {color:var(--yellow);font-size:1.1em;font-weight:900;font-style:italic}
+.baton-health>strong span {color:white;margin-right:.4em;font-size:.88em}
+.baton-health .raid-wings {font-size:.91em}
+.baton-health .raid-hp {grid-column:span 2;margin:0;height:.8em}
+.baton-recap {
+  top:18.2%;height:15%;display:grid;grid-template-columns:minmax(0,1fr) auto;
+  grid-template-rows:61% auto;align-items:center;gap:.12em .55em;
+}
+.is-raid #summary.raid-pass .baton-recap h2 {
+  font-size:1.86em;line-height:1.06;text-align:left;padding-left:.08em;color:white;
+}
+html:lang(en) .is-raid #summary.raid-pass .baton-recap h2 {font-size:1.64em}
+.baton-recap>strong {
+  font:italic 950 2.21em/1.08 "Segoe UI",sans-serif;color:var(--yellow);
+  text-shadow:.05em .08em #050c32;
+}
+.baton-recap>strong span {font-size:.5em;margin-left:.3em}
+.baton-support {
+  grid-column:span 2;display:flex;gap:.6em;align-items:center;justify-content:center;
+  color:var(--ice);font-size:.96em;font-weight:700;white-space:nowrap;
+}
+.baton-support::before,.baton-support::after {
+  content:"";height:.67em;flex:1;min-width:.85em;
+  background:linear-gradient(90deg,#1bb8ff11,#2cb8ff);clip-path:polygon(0 45%,100% 0,92% 100%);
+}
+.baton-support::after {transform:scaleX(-1)}
+.baton-helper {display:flex;align-items:center;gap:.42em;min-width:0}
+.baton-helper>b {flex:none;color:var(--tier)}
+.baton-support .raid-name {color:white;font-weight:900}
+.baton-support.duo {min-width:0;gap:.4em;font-size:.88em}
+.baton-support.duo::before,.baton-support.duo::after {display:none}
+.baton-support.duo .baton-helper {flex:1;justify-content:center}
+.raid-log td:nth-child(6) .raid-name {white-space:normal;overflow-wrap:anywhere;line-height:1.18}
+.baton-strip {
+  top:35%;height:15.5%;left:-6%;width:108%;
+  display:grid;grid-template-columns:minmax(0,1fr) 12% minmax(0,1fr);align-items:center;
+  transform:skew(-10deg);border-block:.15em solid var(--wing,#7ffaff);
+  background:
+    linear-gradient(114deg,transparent 46%,#061644 46.2% 54%,transparent 54.2%),
+    linear-gradient(98deg,#0f68ee,#1135a6 50%,var(--wing,#88faff) 50%,var(--tip,#19cafa));
+  box-shadow:-.35em .4em #030b33,.4em -.38em #1260dc;
+  animation:pass-in .36s ease-out;
+}
+[data-sector="2"] .baton-strip {--wing:#a6ffe8;--tip:#25edaa}
+[data-sector="3"] .baton-strip {--wing:#f5deff;--tip:#c4a3ff}
+@keyframes pass-in {from {opacity:0;translate:12% 0}}
+.baton-strip>* {transform:skew(10deg)}
+.baton-strip .baton-arrow {
+  width:97%;height:53%;filter:drop-shadow(0 .12em #06214f);
+  animation:baton-dash 1.3s ease-in-out infinite;
+}
+@keyframes baton-dash {0%,55%,100% {translate:0 0} 72% {translate:.33em 0}}
+.baton-strip span:not(.wing-tier) {display:block;font-size:.9em;font-weight:800;margin-bottom:.15em}
+.baton-strip .raid-name,.baton-to strong {
+  font-size:1.85em;line-height:1.2;font-weight:950;white-space:nowrap;
+  display:block;transform:skew(-9deg);
+}
+.baton-strip .long-name {font-size:1.08em}
+.baton-from {padding:0 .58em;color:#b7faff}
+.baton-from .raid-name {color:white;text-shadow:.07em .08em #052363}
+.baton-from .wing-tier {
+  padding:.09em .75em;font-size:.89em;margin-top:.22em;
+  background:#020c37;transform:skew(-10deg);border-left:.19em solid var(--tier);
+}
+.baton-to {color:#041344}
+.baton-ultimate {display:block;margin-top:.23em;font-size:.86em;font-weight:800}
+html:lang(en) .baton-to strong {font-size:1.62em}
+.baton-task {
+  top:51.2%;height:12%;display:grid;align-items:center;font-size:1.28em;
+  font-weight:840;text-wrap:balance;text-shadow:0 .1em .26em #030e30;
+}
+html:lang(en) .baton-task {font-size:1.16em}
+.baton-controls {top:0;height:100%}
+.baton-controls>* {position:absolute;left:0;width:100%}
+.baton-controls .nickname {
+  top:64%;height:7.5%;min-height:0;padding:0 1.2em;font-size:1em;text-align:left;
+}
+.baton-controls .nickname::before {background:#020e33}
+.baton-controls kbd {
+  font:700 .84em "Segoe UI",sans-serif;padding:.1em .46em;border:1px solid;border-radius:.3em;
+}
+.baton-controls #batonGo {position:absolute;top:74%;height:8.9%;font-size:1.54em}
+.baton-controls #batonPrivacy {top:85.6%;margin:0;font-size:.76em;color:#dce8ff}
+.baton-controls nav {
+  top:90%;height:7.3%;display:flex;gap:1.6em;align-items:center;justify-content:center;
+  color:#dfeeff;font-size:.9em;font-weight:700;
+}
+.baton-controls nav button {padding:.35em .7em;border-bottom:.12em solid #5eaff7}
+.baton-controls nav button:hover {color:var(--yellow);border-color:currentColor}
+.baton-invite {top:69%;transform:skew(-9deg)}
+.baton-invite strong {
+  display:block;color:var(--yellow);font-size:3.05em;font-weight:950;letter-spacing:-.045em;
+  text-shadow:.075em .08em #040a32,.12em .15em #074bd4;
+}
+.baton-invite span {display:block;font-size:1.11em;font-weight:750;margin-top:.88em}
+.is-raid.spectator .baton-task {color:var(--ice)}
+
+.raid-manage {margin:1em 0}
+.raid-speeds+.raid-speeds {margin-top:.72em}
+.raid-speeds,.raid-options {display:flex;gap:.86em;align-items:center;flex-wrap:wrap}
+.raid-speeds strong {color:var(--ice)}
+.raid-manage p,.raid-log p {color:#bad7ff;margin:.75em 0}
+.raid-log p:empty {display:none}
+.raid-options strong,.raid-memory {color:var(--yellow)}
+.raid-log {border-bottom:1px solid #5395f2}
+.raid-log summary {
+  padding:.72em .2em;cursor:pointer;color:var(--ice);
+  white-space:nowrap;text-overflow:ellipsis;overflow:hidden;
+}
+.raid-log summary:hover,.raid-log summary:focus-visible {color:var(--yellow)}
+.raid-log summary span {color:white;font-weight:700;margin-left:1em}
+.raid-log .rank-grid :is(td,th):first-child {width:3em;color:var(--ice)}
+.raid-log .rank-grid :is(td,th):is(:nth-child(2),:nth-child(6)) {text-align:left;width:17.5%}
+.raid-log .rank-grid :is(td,th):nth-child(3) {width:18%}
+.raid-log .rank-grid :is(td,th):nth-child(4) {width:12%}
+.raid-log .rank-grid :is(td,th):nth-child(5) {width:19%}
+.raid-log .rank-grid td:nth-child(2) .wing-tier {display:none}
+.raid-log .rank-grid .wing-tier {font-size:.92em}
+.raid-log .rank-grid th {white-space:normal}
+.raid-desk .wing-key {margin-bottom:.7em}
+.raid-log .rank-grid td:nth-child(4) {color:var(--yellow)}
+.raid-log .rank-grid td:nth-child(3) {color:var(--ice)}
+.raid-return {display:flex;margin:.75em auto;min-height:2.3em;padding:0 1.1em;font-size:max(14px,1.35cqw)}
+@media(max-width:720px),(max-aspect-ratio:9/10) {
+  .raid-log .rank-grid :is(td,th):is(:nth-child(5),:nth-child(7)) {display:none}
+  .raid-log .rank-grid :is(td,th):is(:nth-child(2),:nth-child(6)) {width:24%}
+  .raid-log .rank-grid :is(td,th):nth-child(4) {width:16%}
+  .raid-log .rank-grid :is(td,th):nth-child(3) {width:24%;overflow-wrap:anywhere}
+  .raid-log .rank-grid td:nth-child(2) .wing-tier {display:inline-flex;font-size:.85em}
+  .raid-log .rank-grid .wing-tier i {display:none}
+  .raid-desk .wing-key {gap:.68em;font-size:.89em}
+  .raid-log summary {white-space:normal;overflow-wrap:anywhere}
+  .raid-log summary span {display:block;margin-left:1.5em;padding-top:.28em}
+  .raid-speeds strong {width:100%}
+  .raid-manage .alt {padding:.55em .47em}
+}
+@media(orientation:landscape) and (max-height:550px) {
+  .raid-tabs {top:1.4%;font-size:1.5cqw}
+  .menu {top:8%}
+  .menu h1 {width:86%}
+  .is-raid .menu h1 {width:79%}
+  .is-raid #tag {font-size:1.49cqw;margin:.5cqw 0}
+  .is-raid #ranks {font-size:1.46cqw;min-height:3.7cqw}
+  .is-raid #privacy {font-size:1.28cqw}
+  .raid-meter {font-size:1.32cqw}
+  .raid-formats,.raid-format-live {height:3em;margin-bottom:.5em}
+  .baton-air>span:last-child {display:none}
+}
+@media(max-aspect-ratio:9/10) {
+  .raid-tabs {left:5%;width:54%;top:2.5%;font-size:min(3.6cqw,2.46dvh)}
+  .is-raid .menu {top:23%}
+  .is-raid .menu h1 {width:min(77%,39dvh)}
+  .is-raid .raid-meter {width:95%;font-size:min(2.85cqw,1.95dvh)}
+  .is-raid #tag {font-size:min(3.05cqw,2.22dvh);margin:min(2cqw,1dvh) 0}
+  .is-raid #join {width:90%;gap:min(2.5cqw,1.3dvh)}
+  .is-raid #ranks {width:90%;min-height:min(9cqw,6dvh);font-size:min(3cqw,2.1dvh);margin-top:1.35dvh}
+  .raid-wall {width:min(90cqw,60dvh);font-size:min(3.78cqw,2.49dvh);left:50%;top:auto;bottom:4%;transform:translateX(-50%)}
+  .is-raid .raid-result,.is-raid.spectator .raid-result {font-size:min(2.86cqw,2.24dvh)}
+  .is-raid #summary #home {height:min(11cqw,7dvh);font-size:min(4cqw,2.9dvh)}
+  .is-raid #summary.raid-pass .report {
+    top:auto;bottom:2%;width:min(93%,66dvh);height:min(116cqw,70dvh);
+    right:50%;transform:translateX(50%);animation:none;
+  }
+  .is-raid #summary.raid-pass .report::before {
+    inset:0;border-block:.17em solid var(--ice);clip-path:none;
+    background:linear-gradient(140deg,#103894,#040f37 74%);
+  }
+  .is-raid #summary.raid-pass .raid-result {font-size:min(2.75cqw,1.9dvh);width:88%}
+  .baton-controls .nickname input {font-size:16px}
+  .baton-controls nav {font-size:1em;gap:.7em}
+  .baton-controls kbd {display:none}
+  .baton-controls #batonPrivacy {font-size:.96em}
+  .baton-invite strong {font-size:2.72em}
+  .raid-event {font-size:.92em}
+  .baton-air {left:50%;transform:translateX(-50%)}
+}
+@media(max-aspect-ratio:1/2) {
+  .is-raid .menu {top:31%}
+  .is-raid .raid-meter {font-size:3.15cqw}
+  .is-raid #tag {font-size:3.46cqw}
+}
+@media(max-width:360px) and (max-aspect-ratio:9/10) {
+  .raid-tabs {left:3%;width:49%}
+}
